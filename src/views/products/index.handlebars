@@ -1,0 +1,49 @@
+<h1>Productos</h1>
+
+<form class="filters" method="GET" action="/products">
+    <label>Categoría / disponibilidad
+        <select name="query">
+            <option value="">Todos</option>
+            <option value="disponible" {{#if (eq filters.query "disponible")}}selected{{/if}}>Solo disponibles</option>
+            {{#each categories}}
+                <option value="{{this}}" {{#if (eq ../filters.query this)}}selected{{/if}}>{{this}}</option>
+            {{/each}}
+        </select>
+    </label>
+    <label>Ordenar por precio
+        <select name="sort">
+            <option value="">Sin orden</option>
+            <option value="asc" {{#if (eq filters.sort "asc")}}selected{{/if}}>Menor a mayor</option>
+            <option value="desc" {{#if (eq filters.sort "desc")}}selected{{/if}}>Mayor a menor</option>
+        </select>
+    </label>
+    <label>Por página
+        <input type="number" name="limit" min="1" placeholder="10" value="{{filters.limit}}">
+    </label>
+    <button type="submit">Aplicar</button>
+</form>
+
+{{#if products.length}}
+<div class="grid">
+    {{#each products}}
+    <article class="card">
+        <a href="/products/{{_id}}"><h3>{{title}}</h3></a>
+        <p class="muted">{{category}}</p>
+        <p class="price">{{money price}}</p>
+        <p class="muted">Stock: {{stock}}</p>
+        <div class="actions">
+            <a class="btn btn-secondary" href="/products/{{_id}}">Ver detalle</a>
+            <button class="btn" data-add="{{_id}}" {{#unless stock}}disabled{{/unless}}>Agregar al carrito</button>
+        </div>
+    </article>
+    {{/each}}
+</div>
+{{else}}
+<p>No hay productos para mostrar.</p>
+{{/if}}
+
+<nav class="pagination">
+    {{#if hasPrevPage}}<a class="btn btn-secondary" href="{{prevLink}}">&larr; Anterior</a>{{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}<a class="btn btn-secondary" href="{{nextLink}}">Siguiente &rarr;</a>{{/if}}
+</nav>

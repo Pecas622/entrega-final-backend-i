@@ -1,0 +1,26 @@
+<h1>Carrito</h1>
+<p class="muted">ID: {{cartId}}</p>
+
+{{#if items.length}}
+<table class="table">
+    <thead>
+        <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+    </thead>
+    <tbody>
+        {{#each items}}
+        <tr>
+            <td><a href="/products/{{product._id}}">{{product.title}}</a></td>
+            <td>{{product.category}}</td>
+            <td>{{money product.price}}</td>
+            <td>{{quantity}}</td>
+            <td>{{money subtotal}}</td>
+            <td><button class="btn btn-secondary" data-remove="{{product._id}}" data-cart="{{../cartId}}">Quitar</button></td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+<p class="total">Total: {{money total}}</p>
+<button class="btn btn-secondary" data-clear="{{cartId}}">Vaciar carrito</button>
+{{else}}
+<p>El carrito está vacío. <a href="/products">Ver productos</a></p>
+{{/if}}
