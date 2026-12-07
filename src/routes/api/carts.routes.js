@@ -26,7 +26,7 @@ router.get('/:cid', async (req, res) => {
 });
 
 router.post('/:cid/products/:pid', async (req, res) => {
-    const quantity = req.body?.quantity ? Number(req.body.quantity) : 1;
+    const quantity = req.body?.quantity === undefined ? 1 : Number(req.body.quantity);
     send(res, await manager.addProductToCart(req.params.cid, req.params.pid, quantity));
 });
 

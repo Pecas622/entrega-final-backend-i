@@ -43,7 +43,7 @@ export default class CartManager {
     async replaceProducts(cid, products) {
         if (!Array.isArray(products)) return { error: 'Se espera un arreglo de productos', code: 400 };
 
-        const items = products.map(p => ({ product: p.product ?? p._id, quantity: Number(p.quantity ?? 1) }));
+        const items = products.map(p => ({ product: p?.product ?? p?._id, quantity: Number(p?.quantity ?? 1) }));
         if (items.some(i => !mongoose.isValidObjectId(i.product) || !Number.isInteger(i.quantity) || i.quantity < 1)) {
             return { error: 'Cada item debe tener product (id) y quantity (entero >= 1)', code: 400 };
         }
