@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { CartModel } from '../models/cart.model.js';
 import { ProductModel } from '../models/product.model.js';
 
@@ -14,6 +15,7 @@ export default class CartManager {
     }
 
     async addProductToCart(cid, pid, quantity = 1) {
+        if (!Number.isInteger(quantity) || quantity < 1) return { error: 'quantity debe ser un entero >= 1', code: 400 };
         const cart = await CartModel.findById(cid);
         if (!cart) return { error: 'Carrito no encontrado', code: 404 };
         if (!(await ProductModel.exists({ _id: pid }))) return { error: 'Producto no encontrado', code: 404 };
@@ -42,7 +44,7 @@ export default class CartManager {
         if (!Array.isArray(products)) return { error: 'Se espera un arreglo de productos', code: 400 };
 
         const items = products.map(p => ({ product: p.product ?? p._id, quantity: Number(p.quantity ?? 1) }));
-        if (items.some(i => !i.product || !Number.isInteger(i.quantity) || i.quantity < 1)) {
+        if (items.some(i => !mongoose.isValidObjectId(i.product) || !Number.isInteger(i.quantity) || i.quantity < 1)) {
             return { error: 'Cada item debe tener product (id) y quantity (entero >= 1)', code: 400 };
         }
 

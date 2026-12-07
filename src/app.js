@@ -38,6 +38,14 @@ app.use('/api/products', productsRouter);
 app.use('/api/carts', cartsRouter);
 app.use('/', viewsRouter);
 
+// Express 5 pasa acá los errores de las rutas async
+app.use((err, req, res, next) => {
+    console.error(err);
+    const status = err.name === 'ValidationError' || err.name === 'CastError' || err.code === 11000 ? 400 : 500;
+    if (req.originalUrl.startsWith('/api')) return res.status(status).json({ status: 'error', error: err.message });
+    res.status(status).render('error', { title: 'Error', message: 'Ocurrió un error' });
+});
+
 // Websockets: alta y baja de productos en /realtimeproducts
 const productManager = new ProductManager();
 io.on('connection', (socket) => {
